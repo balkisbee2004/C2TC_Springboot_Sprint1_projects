@@ -15,46 +15,35 @@ public class ShopOwnerController {
     @Autowired
     private ShopOwnerService shopOwnerService;
 
-    // Create or Update ShopOwner
+    // CREATE
     @PostMapping
-    public ShopOwner addShopOwner(@RequestBody ShopOwner shopOwner) {
-        return shopOwnerService.saveShopOwner(shopOwner);
+    public ShopOwner createShopOwner(@RequestBody ShopOwner shopOwner) {
+        return shopOwnerService.createShopOwner(shopOwner);
     }
 
-    // Get all ShopOwners
+    // READ (All)
     @GetMapping
     public List<ShopOwner> getAllShopOwners() {
         return shopOwnerService.getAllShopOwners();
     }
 
-    // Get ShopOwner by ID
+    // READ (By ID)
     @GetMapping("/{id}")
-    public Optional<ShopOwner> getShopOwnerById(@PathVariable int id) {
+    public Optional<ShopOwner> getShopOwnerById(@PathVariable("id") int id) {
         return shopOwnerService.getShopOwnerById(id);
     }
 
-    // Delete ShopOwner by ID
+    // UPDATE
+    @PutMapping("/{id}")
+    public ShopOwner updateShopOwner(@PathVariable("id") int id, @RequestBody ShopOwner shopOwner) {
+        return shopOwnerService.updateShopOwner(id, shopOwner);
+    }
+
+    // DELETE
     @DeleteMapping("/{id}")
-    public String deleteShopOwner(@PathVariable int id) {
-        shopOwnerService.deleteShopOwner(id);
-        return "ShopOwner with ID " + id + " has been deleted successfully.";
+    public String deleteShopOwner(@PathVariable("id") int id) {
+        boolean deleted = shopOwnerService.deleteShopOwner(id);
+        return deleted ? "ShopOwner deleted successfully!" : "ShopOwner not found!";
     }
-
-    // Get ShopOwner by email
-    @GetMapping("/email/{email}")
-    public ShopOwner getShopOwnerByEmail(@PathVariable String email) {
-        return shopOwnerService.getShopOwnerByEmail(email);
-    }
-
-    // Get ShopOwner by phone number
-    @GetMapping("/phone/{phoneNumber}")
-    public ShopOwner getShopOwnerByPhoneNumber(@PathVariable String phoneNumber) {
-        return shopOwnerService.getShopOwnerByPhoneNumber(phoneNumber);
-    }
-
-    // Get ShopOwner by shop name
-    @GetMapping("/shopname/{shopName}")
-    public ShopOwner getShopOwnerByShopName(@PathVariable String shopName) {
-        return shopOwnerService.getShopOwnerByShopName(shopName);
-    }
+    
 }

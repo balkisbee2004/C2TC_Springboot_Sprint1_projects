@@ -14,38 +14,47 @@ public class ShopOwnerService {
     @Autowired
     private ShopOwnerRepository shopOwnerRepository;
 
-    // Create or Update ShopOwner
-    public ShopOwner saveShopOwner(ShopOwner shopOwner) {
+    // CREATE
+    public ShopOwner createShopOwner(ShopOwner shopOwner) {
         return shopOwnerRepository.save(shopOwner);
     }
 
-    // Get all ShopOwners
+    // READ (All)
     public List<ShopOwner> getAllShopOwners() {
         return shopOwnerRepository.findAll();
     }
 
-    // Get ShopOwner by ID
+    // READ (By ID)
     public Optional<ShopOwner> getShopOwnerById(int id) {
         return shopOwnerRepository.findById(id);
     }
 
-    // Delete ShopOwner by ID
-    public void deleteShopOwner(int id) {
-        shopOwnerRepository.deleteById(id);
+    // UPDATE
+    public ShopOwner updateShopOwner(int id, ShopOwner shopOwnerDetails) {
+        Optional<ShopOwner> optionalOwner = shopOwnerRepository.findById(id);
+        if (optionalOwner.isPresent()) {
+            ShopOwner existingOwner = optionalOwner.get();
+            existingOwner.setOwnerName(shopOwnerDetails.getOwnerName());
+            existingOwner.setEmail(shopOwnerDetails.getEmail());
+            existingOwner.setPhoneNumber(shopOwnerDetails.getPhoneNumber());
+            existingOwner.setShopName(shopOwnerDetails.getShopName());
+            existingOwner.setShopAddress(shopOwnerDetails.getShopAddress());
+            existingOwner.setCity(shopOwnerDetails.getCity());
+            existingOwner.setState(shopOwnerDetails.getState());
+            existingOwner.setCountry(shopOwnerDetails.getCountry());
+            return shopOwnerRepository.save(existingOwner);
+        } else {
+            return null; // or throw custom exception
+        }
     }
 
-    // Find ShopOwner by email
-    public ShopOwner getShopOwnerByEmail(String email) {
-        return shopOwnerRepository.findByEmail(email);
+    // DELETE
+    public boolean deleteShopOwner(int id) {
+        if (shopOwnerRepository.existsById(id)) {
+            shopOwnerRepository.deleteById(id);
+            return true;
+        }
+        return false;
     }
-
-    // Find ShopOwner by phone number
-    public ShopOwner getShopOwnerByPhoneNumber(String phoneNumber) {
-        return shopOwnerRepository.findByPhoneNumber(phoneNumber);
-    }
-
-    // Find ShopOwner by shop name
-    public ShopOwner getShopOwnerByShopName(String shopName) {
-        return shopOwnerRepository.findByShopName(shopName);
-    }
+    
 }
